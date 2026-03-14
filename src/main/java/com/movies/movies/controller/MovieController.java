@@ -44,7 +44,8 @@ public class MovieController {
     }
 
     @PatchMapping("/{id}/rate")
-    public MovieResponseDTO rate(@PathVariable Long id,@Min(1) @Max(5) @RequestParam int rating) {
+    public MovieResponseDTO rate(@PathVariable Long id, @Min(value = 1, message = "The minimum rating is 1")
+    @Max(value = 5, message = "The maximum rating is 5") @RequestParam int rating) {
         return service.rateMovie(id, rating);
     }
 

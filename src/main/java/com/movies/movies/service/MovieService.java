@@ -2,6 +2,7 @@ package com.movies.movies.service;
 
 import com.movies.movies.dto.MovieRequestDTO;
 import com.movies.movies.dto.MovieResponseDTO;
+import com.movies.movies.exception.ResourceNotFoundException;
 import com.movies.movies.mapper.GenericMapper;
 import com.movies.movies.model.Movie;
 import com.movies.movies.repository.MovieRepository;
@@ -42,7 +43,7 @@ public class MovieService {
 
     public MovieResponseDTO markAsWatched(Long id) {
         Movie movie = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Movie not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
 
         movie.setWatched(true);
          repository.save(movie);
@@ -51,7 +52,7 @@ public class MovieService {
 
     public MovieResponseDTO rateMovie(Long id, int rating) {
         Movie movie = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Movie not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
 
         movie.setRating(rating);
         repository.save(movie);
